@@ -93,8 +93,8 @@ if ($poll_interval !~ /^\d+$/) {
     $poll_interval = 0;
 }
 my $poll_sec = 0;
-# Minimum spacing between our own read requests, so that a 3B03 poll is not
-# sent on top of a SAM poll on the half-duplex bus.
+# A 3B03 poll is not sent this close (seconds) before or after a SAM emulator
+# read, to keep the two apart on the half-duplex bus. SAM reads never wait.
 my $poll_gap = 1;
 my $use_serial = ( (defined($config->{serial_tty})    and $config->{serial_tty})
                 or (defined($config->{serial_socket}) and $config->{serial_socket}) );
@@ -149,7 +149,7 @@ sub bus_loop_start {
     $busloop_id = Mojo::IOLoop->recurring(0.0625 => sub {
         serial_init() if (!$carbus or time>($lastframe+10));
         # Active SAM polling - emulate real SAM querying thermostat registers
-        if ($sam and $carbus and time >= $sam_poll_sec + 3 and time >= $poll_sec + $poll_gap) {
+        if ($sam and $carbus and time >= $sam_poll_sec + 3) {
             $sam_poll_sec = time;
             my $reg = $sam_poll_regs[$sam_poll_idx];
             my $poll_frame = $sam->read_thermostat($reg->[0], $reg->[1]);
@@ -157,7 +157,8 @@ sub bus_loop_start {
         }
         if ($poll_interval and $carbus
             and time >= $poll_sec + $poll_interval
-            and time >= $sam_poll_sec + $poll_gap) {
+            and (!$sam or (time >= $sam_poll_sec + $poll_gap
+                           and time <= $sam_poll_sec + 3 - $poll_gap))) {
             $poll_sec = time;
             $carbus->samreq(0x3B, 0x03);
         }
