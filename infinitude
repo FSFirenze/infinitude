@@ -95,7 +95,7 @@ if ($poll_interval !~ /^\d+$/) {
 my $poll_sec = 0;
 # Minimum spacing between our own read requests, so that a 3B03 poll is not
 # sent on top of a SAM poll on the half-duplex bus.
-my $poll_gap = 0.5;
+my $poll_gap = 1;
 my $use_serial = ( (defined($config->{serial_tty})    and $config->{serial_tty})
                 or (defined($config->{serial_socket}) and $config->{serial_socket}) );
 
