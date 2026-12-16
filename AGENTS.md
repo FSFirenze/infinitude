@@ -117,6 +117,7 @@ Configuration is stored in `infinitude.json` and can be overridden via environme
 | `SERIAL_SOCKET` | TCP/RS485 bridge (e.g., `192.168.1.42:23`) |
 | `LOGLEVEL` | Minimum log severity |
 | `SCAN_THERMOSTAT` | Enable continuous thermostat table scanning |
+| `POLL_THERMOSTAT` | Seconds between reads of thermostat register 3B03 (0 = off) |
 | `EMULATE_SAM` | Enable SAM emulation on RS485 bus (1 = enabled, experimental) |
 | `MQTT_BROKER` | MQTT broker address (e.g., `192.168.1.3:1883`) |
 | `MQTT_USER` | MQTT username |

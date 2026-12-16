@@ -87,6 +87,7 @@ Infinitude configuration parameters can be passed through environment variables 
 | SERIAL_SOCKET | optional tcp/rs485 bridge string eg `192.168.1.42:23` |
 | LOGLEVEL | optional [minimum severity of log messages to print](https://docs.mojolicious.org/Mojo/Log#level) |
 | SCAN_THERMOSTAT | truthy values on systems with serial connectivity cause Infinitude to continuously scan each Thermostat table |
+| POLL_THERMOSTAT | seconds between reads of thermostat register 3B03 (zone settings) on systems with serial connectivity. Unset or `0` disables (default) |
 | EMULATE_SAM | Enable SAM emulation for RS485 bus writes (1 = enabled) |
 | EMULATE_ZC | Enable Zone Controller emulation (**⚠️ high risk, see Safety Notice**) |
 | MQTT_BROKER | MQTT broker address (e.g., `192.168.1.3:1883`). Enables Home Assistant MQTT Discovery. |
